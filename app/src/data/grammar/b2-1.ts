@@ -1,0 +1,462 @@
+import type { GrammarTopic } from '../../types'
+
+const B2_1: GrammarTopic[] = [
+  // ───────────── 1. Passive Voice ─────────────
+  {
+    id: "passive",
+    level: "B2",
+    title: "Edilgen Yapı: Tüm Zamanlar ve Modallar",
+    titleEn: "Passive Voice: All Tenses & Modals",
+    summary: "İşi yapandan çok yapılan işe odaklanmak için “be + V3” yapısını her zamanda ve modal fiillerle kullanmayı öğrenin.",
+    keyPoints: [
+      "Edilgen yapı = be (zamana göre çekimlenir) + V3.",
+      "Zamanı “be” fiili taşır: is made, was made, has been made, will be made.",
+      "Modallardan sonra: modal + be + V3 (can be done, must be done).",
+      "İşi yapan önemliyse “by” ile eklenir; önemli değilse hiç söylenmez.",
+      "Sadece nesne alan (geçişli) fiiller edilgen yapılabilir: “happen”, “arrive” edilgen olmaz.",
+    ],
+    sections: [
+      {
+        heading: "Edilgen yapı ne zaman kullanılır?",
+        text: "Türkçedeki “-ıl / -ın” ekiyle kurulan cümlelerin karşılığıdır: “yapıldı, inşa edildi, gönderilecek”. İşi kimin yaptığı bilinmiyorsa, önemli değilse ya da herkes tarafından biliniyorsa edilgen yapıyı seçeriz. Haberlerde, bilimsel metinlerde ve resmi yazılarda çok yaygındır. Etken cümlenin nesnesi, edilgen cümlenin öznesi olur.",
+        table: {
+          head: ["Etken (Active)", "Edilgen (Passive)"],
+          rows: [
+            ["Someone stole my bike.", "My bike was stolen."],
+            ["They speak English here.", "English is spoken here."],
+            ["The company will hire ten people.", "Ten people will be hired."],
+          ],
+        },
+        examples: [
+          { en: "My bike was stolen last night.", tr: "Bisikletim dün gece çalındı." },
+          { en: "English is spoken all over the world.", tr: "İngilizce tüm dünyada konuşulur." },
+          { en: "The bridge was built in 1973.", tr: "Köprü 1973'te inşa edildi." },
+          { en: "Hamlet was written by Shakespeare.", tr: "Hamlet, Shakespeare tarafından yazıldı." },
+        ],
+        tip: "“by + kişi” sadece işi yapan önemli ya da yeni bir bilgiyse eklenir. “My car was repaired by someone” gibi cümleler gereksizdir; “My car was repaired” yeterlidir.",
+      },
+      {
+        heading: "Tüm zamanlarda edilgen yapı",
+        text: "Edilgen yapıda asıl fiil hep V3 olarak kalır; zamanı değiştiren “be” fiilidir. Continuous zamanlarda “being”, perfect zamanlarda “been” eklenir. Tabloyu bir kalıp gibi ezberlemek çok işe yarar.",
+        table: {
+          head: ["Zaman", "Yapı", "Örnek"],
+          rows: [
+            ["Present Simple", "am/is/are + V3", "The office is cleaned every day."],
+            ["Present Continuous", "am/is/are being + V3", "The office is being cleaned now."],
+            ["Past Simple", "was/were + V3", "The office was cleaned yesterday."],
+            ["Past Continuous", "was/were being + V3", "The office was being cleaned when I arrived."],
+            ["Present Perfect", "has/have been + V3", "The office has been cleaned."],
+            ["Past Perfect", "had been + V3", "The office had been cleaned before the meeting."],
+            ["Future (will)", "will be + V3", "The office will be cleaned tomorrow."],
+            ["Future Perfect", "will have been + V3", "The office will have been cleaned by 9."],
+            ["be going to", "am/is/are going to be + V3", "The office is going to be painted."],
+          ],
+        },
+        examples: [
+          { en: "The road is being repaired, so we have to take another route.", tr: "Yol tamir ediliyor, bu yüzden başka bir yoldan gitmemiz gerekiyor." },
+          { en: "Three new hospitals have been opened this year.", tr: "Bu yıl üç yeni hastane açıldı." },
+          { en: "When we got there, the tickets had already been sold.", tr: "Oraya vardığımızda biletler çoktan satılmıştı." },
+          { en: "The results will be announced next week.", tr: "Sonuçlar gelecek hafta açıklanacak." },
+          { en: "The project will have been finished by the end of May.", tr: "Proje mayıs sonuna kadar bitirilmiş olacak." },
+        ],
+      },
+      {
+        heading: "Modal fiillerle edilgen yapı",
+        text: "Modal fiillerden (can, could, must, should, may, might, have to) sonra her zaman yalın “be” gelir, ardından V3. Geçmişe dair konuşurken “modal + have been + V3” kullanılır.",
+        table: {
+          head: ["Yapı", "Örnek", "Türkçe"],
+          rows: [
+            ["can be + V3", "It can be done.", "Yapılabilir."],
+            ["must be + V3", "Forms must be signed.", "Formlar imzalanmalı."],
+            ["should be + V3", "This should be checked.", "Bu kontrol edilmeli."],
+            ["have to be + V3", "It has to be paid today.", "Bugün ödenmesi gerekiyor."],
+            ["should have been + V3", "It should have been sent.", "Gönderilmiş olmalıydı."],
+          ],
+        },
+        examples: [
+          { en: "Mobile phones must be switched off during the exam.", tr: "Sınav süresince cep telefonları kapatılmalıdır." },
+          { en: "This problem can't be solved in one day.", tr: "Bu sorun bir günde çözülemez." },
+          { en: "The meeting might be cancelled.", tr: "Toplantı iptal edilebilir." },
+          { en: "The report should have been sent yesterday.", tr: "Raporun dün gönderilmiş olması gerekiyordu." },
+        ],
+        tip: "Modaldan sonra asla “is / are / was” gelmez: “It must is done” yanlış, “It must be done” doğrudur.",
+      },
+      {
+        heading: "İki nesneli fiiller ve “It is said that...”",
+        text: "give, send, offer, show, tell gibi fiillerin iki nesnesi olabilir. Edilgen cümlede genellikle kişi özne olur. Ayrıca say, believe, think, report, expect gibi fiillerle iki farklı edilgen kalıp kurulabilir: “It is said that...” ya da “He is said to...”. Bu kalıp haber dilinde çok yaygındır.",
+        table: {
+          head: ["Kalıp", "Örnek"],
+          rows: [
+            ["Kişi özne olur", "I was given a present."],
+            ["Nesne özne olur", "A present was given to me."],
+            ["It + is said + that", "It is said that he is very rich."],
+            ["Özne + is said + to V1", "He is said to be very rich."],
+            ["Özne + is said + to have V3", "He is said to have left the country."],
+          ],
+        },
+        examples: [
+          { en: "I was offered a job in London.", tr: "Bana Londra'da bir iş teklif edildi." },
+          { en: "We were told to wait outside.", tr: "Bize dışarıda beklememiz söylendi." },
+          { en: "It is believed that the painting is a fake.", tr: "Tablonun sahte olduğuna inanılıyor." },
+          { en: "The suspect is thought to have escaped abroad.", tr: "Şüphelinin yurt dışına kaçtığı düşünülüyor." },
+        ],
+      },
+      {
+        heading: "Edilgen olmayan fiiller",
+        text: "Nesne almayan (geçişsiz) fiiller edilgen yapılamaz: happen, arrive, die, occur, seem, disappear. Türkçede “oldu” yerine “olundu” demediğimiz gibi, İngilizcede de “was happened” denmez.",
+        examples: [
+          { en: "The accident happened at midnight.", tr: "Kaza gece yarısı oldu." },
+          { en: "Our guests arrived late.", tr: "Misafirlerimiz geç geldi." },
+          { en: "The problem disappeared after the update.", tr: "Güncellemeden sonra sorun ortadan kalktı." },
+        ],
+        tip: "“born” özel bir durumdur: “I was born in İzmir.” Doğmak İngilizcede her zaman edilgendir; “I born” yanlıştır.",
+      },
+    ],
+    mistakes: [
+      { wrong: "The accident was happened yesterday.", right: "The accident happened yesterday.", note: "“happen” nesne almayan bir fiildir, edilgen yapılamaz." },
+      { wrong: "The house built in 1990.", right: "The house was built in 1990.", note: "Edilgen yapıda “be” fiili unutulmamalıdır. Sadece V3 ile cümle kurulmaz." },
+      { wrong: "This must is done today.", right: "This must be done today.", note: "Modal fiillerden sonra her zaman yalın “be” gelir." },
+      { wrong: "The room is cleaning now.", right: "The room is being cleaned now.", note: "Oda kendini temizlemiyor; “temizleniyor” için “is being + V3” gerekir." },
+      { wrong: "I born in 1995.", right: "I was born in 1995.", note: "“Doğmak” İngilizcede edilgen kurulur: was/were born." },
+    ],
+    questions: [
+      { type: "choice", prompt: "The new shopping centre ___ next year.", options: ["will open", "will be opened", "will be open", "is opening"], answer: "will be opened", explanation: "Alışveriş merkezi kendini açmaz, açılır. Gelecek zamanda edilgen: will be + V3." },
+      { type: "choice", prompt: "Look! The windows ___ right now.", options: ["are cleaned", "are being cleaned", "have cleaned", "are cleaning"], answer: "are being cleaned", explanation: "“right now” şu an devam eden bir eylem; Present Continuous edilgen: are being + V3." },
+      { type: "choice", prompt: "When I arrived, all the cake ___.", options: ["had been eaten", "has been eaten", "was eating", "had eaten"], answer: "had been eaten", explanation: "Geldiğimden önce tamamlanmış bir eylem: Past Perfect edilgen (had been + V3)." },
+      { type: "choice", prompt: "These documents ___ by Friday.", options: ["must sign", "must be signed", "must signed", "must are signed"], answer: "must be signed", explanation: "Modal + be + V3: must be signed." },
+      { type: "choice", prompt: "What ___ yesterday?", options: ["was happened", "happened", "is happened", "has been happened"], answer: "happened", explanation: "“happen” geçişsiz bir fiildir, edilgen olmaz." },
+      { type: "choice", prompt: "The thief ___ to have left the city.", options: ["believes", "is believed", "is believing", "has believed"], answer: "is believed", explanation: "“Hırsızın şehri terk ettiğine inanılıyor”: Özne + is believed + to have V3." },
+      { type: "fill", prompt: "Over 500 people ___ (invite) to the wedding so far.", answers: ["have been invited"], explanation: "“so far” Present Perfect ister; edilgen hali: have been + V3." },
+      { type: "fill", prompt: "The bridge was ___ (build) by the Romans.", answers: ["built"], explanation: "Edilgen yapıda asıl fiil V3 olur: build - built - built." },
+      { type: "fill", prompt: "The report should have ___ sent last week.", answers: ["been"], explanation: "Geçmişe dair modal edilgen: should have been + V3." },
+      { type: "order", prompt: "Bu ev 1920'de inşa edildi.", words: ["This", "house", "was", "built", "in", "1920"], explanation: "Past Simple edilgen: was + V3." },
+      { type: "order", prompt: "Bana yeni bir iş teklif edildi.", words: ["I", "was", "offered", "a", "new", "job"], explanation: "İki nesneli fiillerde genellikle kişi özne olur." },
+      { type: "order", prompt: "Toplantı iptal edilebilir.", words: ["The", "meeting", "might", "be", "cancelled"], explanation: "Modal + be + V3: might be cancelled." },
+    ],
+  },
+
+  // ───────────── 2. Reported Speech ─────────────
+  {
+    id: "reported-speech",
+    level: "B2",
+    title: "Dolaylı Anlatım: Zaman Kaymaları",
+    titleEn: "Reported Speech: Tense Changes, Time & Place Words",
+    summary: "Birinin söylediğini aktarırken zamanların bir adım geriye kaydığını ve zaman/yer ifadelerinin nasıl değiştiğini öğrenin.",
+    keyPoints: [
+      "Aktarma fiili geçmişteyse (said, told) zamanlar bir adım geriye kayar.",
+      "will → would, can → could, must → had to olur.",
+      "today → that day, tomorrow → the next day, here → there olur.",
+      "“say” kişisiz, “tell” kişiyle kullanılır: said (that), told me (that).",
+      "Söylenen şey hâlâ doğruysa zaman kaydırmak zorunlu değildir.",
+    ],
+    sections: [
+      {
+        heading: "Doğrudan ve dolaylı anlatım",
+        text: "Doğrudan anlatımda birinin sözlerini aynen, tırnak içinde veririz. Dolaylı anlatımda ise sözü kendi cümlemizle aktarırız. Türkçede bunu “-dığını söyledi” ile yaparız: “Yorgun olduğunu söyledi.” İngilizcede “that” bağlacı kullanılır ve günlük dilde sıkça düşürülür.",
+        examples: [
+          { en: "Direct: “I'm tired,” she said.", tr: "Doğrudan: “Yorgunum,” dedi." },
+          { en: "Reported: She said (that) she was tired.", tr: "Dolaylı: Yorgun olduğunu söyledi." },
+          { en: "He told me (that) he loved his job.", tr: "Bana işini sevdiğini söyledi." },
+          { en: "They said they would call back.", tr: "Geri arayacaklarını söylediler." },
+        ],
+        tip: "“say” kişi almaz, “tell” mutlaka kişi alır: “He said me” yanlış, “He told me” ya da “He said to me” doğrudur.",
+      },
+      {
+        heading: "Zaman kaydırma (backshift)",
+        text: "Aktarma fiili geçmiş zamandaysa (said, told), aktarılan cümlenin zamanı genellikle bir adım geriye gider. Sebebi basittir: söz geçmişte söylendi, artık aradan zaman geçti.",
+        table: {
+          head: ["Doğrudan", "Dolaylı"],
+          rows: [
+            ["Present Simple: “I work.”", "Past Simple: he worked"],
+            ["Present Continuous: “I'm working.”", "Past Continuous: he was working"],
+            ["Past Simple: “I worked.”", "Past Perfect: he had worked"],
+            ["Present Perfect: “I've worked.”", "Past Perfect: he had worked"],
+            ["will: “I'll work.”", "would: he would work"],
+            ["can: “I can work.”", "could: he could work"],
+            ["must: “I must work.”", "had to: he had to work"],
+            ["may: “I may work.”", "might: he might work"],
+          ],
+        },
+        examples: [
+          { en: "“I'm living in Ankara.” → He said he was living in Ankara.", tr: "Ankara'da yaşadığını söyledi." },
+          { en: "“I've lost my keys.” → She said she had lost her keys.", tr: "Anahtarlarını kaybettiğini söyledi." },
+          { en: "“I saw the film.” → Tom said he had seen the film.", tr: "Tom filmi izlediğini söyledi." },
+          { en: "“I can't swim.” → Ayşe said she couldn't swim.", tr: "Ayşe yüzemediğini söyledi." },
+        ],
+      },
+      {
+        heading: "Zaman ve yer ifadelerinin değişimi",
+        text: "Söz başka bir zamanda ve yerde aktarıldığı için “bugün, yarın, burada” gibi kelimeler de değişir. Bunu Türkçede de yaparız: Arkadaşınız dün “Yarın gelirim” dediyse, bugün “Ertesi gün geleceğini söyledi” deriz.",
+        table: {
+          head: ["Doğrudan", "Dolaylı"],
+          rows: [
+            ["now", "then / at that time"],
+            ["today", "that day"],
+            ["tonight", "that night"],
+            ["yesterday", "the day before / the previous day"],
+            ["tomorrow", "the next day / the following day"],
+            ["last week", "the week before / the previous week"],
+            ["next week", "the following week"],
+            ["ago", "before / earlier"],
+            ["here", "there"],
+            ["this / these", "that / those"],
+          ],
+        },
+        examples: [
+          { en: "“I'll see you tomorrow.” → She said she would see me the next day.", tr: "Ertesi gün beni göreceğini söyledi." },
+          { en: "“I arrived yesterday.” → He said he had arrived the day before.", tr: "Bir gün önce geldiğini söyledi." },
+          { en: "“I like this place.” → She said she liked that place.", tr: "Orayı sevdiğini söyledi." },
+          { en: "“We moved here two years ago.” → They said they had moved there two years before.", tr: "Oraya iki yıl önce taşındıklarını söylediler." },
+        ],
+        tip: "Zaman ifadelerini mekanik olarak değiştirmeyin; mantığa bakın. Aynı gün içinde aktarıyorsanız “today” aynen kalabilir.",
+      },
+      {
+        heading: "Zaman kaydırmanın gerekmediği durumlar",
+        text: "Aktarma fiili şimdiki zamandaysa (says, has said) zaman değişmez. Ayrıca söylenen şey hâlâ geçerliyse ya da genel bir gerçekse zaman kaydırmak isteğe bağlıdır. would, could, should, might, ought to ve had better zaten “geçmiş” görünümlü olduğu için değişmez.",
+        examples: [
+          { en: "She says she is tired.", tr: "Yorgun olduğunu söylüyor." },
+          { en: "The teacher said the Earth goes around the Sun.", tr: "Öğretmen Dünya'nın Güneş'in etrafında döndüğünü söyledi." },
+          { en: "He told me he lives in İstanbul. (He still does.)", tr: "Bana İstanbul'da yaşadığını söyledi. (Hâlâ orada yaşıyor.)" },
+          { en: "“You should rest.” → The doctor said I should rest.", tr: "Doktor dinlenmem gerektiğini söyledi." },
+        ],
+      },
+    ],
+    mistakes: [
+      { wrong: "He said me that he was busy.", right: "He told me that he was busy.", note: "“say” doğrudan kişi almaz. Kişi varsa “tell” kullanılır." },
+      { wrong: "She told that she was hungry.", right: "She said that she was hungry.", note: "“tell” fiilinden sonra mutlaka kişi gelmelidir (told me, told him)." },
+      { wrong: "He said he will come tomorrow.", right: "He said he would come the next day.", note: "Geçmişte söylenen sözde “will” genellikle “would” olur; “tomorrow” da duruma göre değişir." },
+      { wrong: "She said she has finished.", right: "She said she had finished.", note: "Present Perfect, dolaylı anlatımda Past Perfect'e kayar." },
+    ],
+    questions: [
+      { type: "choice", prompt: "“I am very busy.” → She said she ___ very busy.", options: ["is", "was", "has been", "will be"], answer: "was", explanation: "Present Simple, dolaylı anlatımda Past Simple olur: am → was." },
+      { type: "choice", prompt: "He ___ me that he had lost his wallet.", options: ["said", "told", "spoke", "talked"], answer: "told", explanation: "Kişi (me) varsa “tell” kullanılır." },
+      { type: "choice", prompt: "“I'll call you tomorrow.” → He said he would call me ___.", options: ["tomorrow", "the next day", "yesterday", "the day before"], answer: "the next day", explanation: "Aktarım sonraki bir günde yapılıyorsa “tomorrow” → “the next day” olur." },
+      { type: "choice", prompt: "“We have bought a new car.” → They said they ___ a new car.", options: ["have bought", "bought", "had bought", "would buy"], answer: "had bought", explanation: "Present Perfect → Past Perfect: had bought." },
+      { type: "choice", prompt: "“I must leave early.” → She said she ___ leave early.", options: ["must to", "has to", "had to", "musted"], answer: "had to", explanation: "must, dolaylı anlatımda genellikle “had to” olur." },
+      { type: "choice", prompt: "“I can speak four languages.” → Mark said he ___ speak four languages.", options: ["can", "could", "can be", "could have"], answer: "could", explanation: "can → could." },
+      { type: "fill", prompt: "“I'm watching TV.” → He said he ___ watching TV.", answers: ["was"], explanation: "Present Continuous → Past Continuous: am watching → was watching." },
+      { type: "fill", prompt: "“I'll help you.” → She said she ___ help me.", answers: ["would"], explanation: "will → would." },
+      { type: "fill", prompt: "“I like it here.” → He said he liked it ___.", answers: ["there"], explanation: "here → there." },
+      { type: "order", prompt: "Bana yorgun olduğunu söyledi.", words: ["She", "told", "me", "she", "was", "tired"], explanation: "tell + kişi + (that) + geçmiş zaman." },
+      { type: "order", prompt: "Ertesi gün geleceklerini söylediler.", words: ["They", "said", "they", "would", "come", "the", "next", "day"], explanation: "will → would, tomorrow → the next day." },
+      { type: "order", prompt: "Filmi daha önce izlediğini söyledi.", words: ["He", "said", "he", "had", "seen", "the", "film", "before"], explanation: "Geçmişteki bir olay aktarılırken Past Perfect kullanılır." },
+    ],
+  },
+
+  // ───────────── 3. Reported Questions ─────────────
+  {
+    id: "reported-questions",
+    level: "B2",
+    title: "Dolaylı Sorular, Rica ve Emirler",
+    titleEn: "Reported Questions, Requests & Commands",
+    summary: "Soruları, ricaları ve emirleri aktarırken soru düzeninin nasıl normal cümle düzenine döndüğünü ve “to + V1” kalıbını öğrenin.",
+    keyPoints: [
+      "Dolaylı soruda soru düzeni kalkar: özne + fiil (He asked where I lived).",
+      "Dolaylı soruda do / does / did kullanılmaz ve soru işareti konmaz.",
+      "Evet/hayır sorularında “if” ya da “whether” kullanılır.",
+      "Rica ve emir: ask / tell + kişi + to V1.",
+      "Olumsuz emir: tell + kişi + not to V1.",
+    ],
+    sections: [
+      {
+        heading: "Wh- sorularını aktarmak",
+        text: "Soru kelimesiyle (what, where, when, why, how...) başlayan soruları aktarırken soru kelimesi kalır ama cümle normal düzene döner: önce özne, sonra fiil. Yardımcı fiil do / does / did tamamen kaybolur. Zaman kaydırma kuralları aynen geçerlidir.",
+        table: {
+          head: ["Doğrudan soru", "Dolaylı soru"],
+          rows: [
+            ["“Where do you live?”", "She asked me where I lived."],
+            ["“What are you doing?”", "He asked what I was doing."],
+            ["“Why did you leave?”", "They asked why I had left."],
+            ["“How much does it cost?”", "I asked how much it cost."],
+            ["“When will you arrive?”", "She asked when I would arrive."],
+          ],
+        },
+        examples: [
+          { en: "He asked me what my name was.", tr: "Bana adımın ne olduğunu sordu." },
+          { en: "She wanted to know where the station was.", tr: "İstasyonun nerede olduğunu öğrenmek istedi." },
+          { en: "The officer asked why we had come to London.", tr: "Memur Londra'ya neden geldiğimizi sordu." },
+          { en: "I asked her how long she had been waiting.", tr: "Ona ne kadar süredir beklediğini sordum." },
+        ],
+        tip: "En sık hata soru düzenini korumaktır. “He asked where did I live” değil, “He asked where I lived” deriz. Dolaylı soru aslında bir soru değil, bir bilgi cümlesidir.",
+      },
+      {
+        heading: "Evet/hayır sorularını aktarmak: if / whether",
+        text: "Soru kelimesi olmayan, cevabı evet ya da hayır olan sorular “if” veya “whether” ile aktarılır. Türkçedeki “-ıp -madığını” yapısına benzer: “Gelip gelmeyeceğimi sordu.” “whether” biraz daha resmidir ve “or not” ile birlikte kullanılabilir.",
+        table: {
+          head: ["Doğrudan soru", "Dolaylı soru"],
+          rows: [
+            ["“Are you hungry?”", "She asked if I was hungry."],
+            ["“Do you like jazz?”", "He asked whether I liked jazz."],
+            ["“Have you finished?”", "The teacher asked if we had finished."],
+            ["“Can you drive?”", "They asked if I could drive."],
+          ],
+        },
+        examples: [
+          { en: "She asked me if I was married.", tr: "Bana evli olup olmadığımı sordu." },
+          { en: "He wanted to know whether I could work at the weekend.", tr: "Hafta sonu çalışıp çalışamayacağımı öğrenmek istedi." },
+          { en: "I asked if the museum was open on Mondays.", tr: "Müzenin pazartesi günleri açık olup olmadığını sordum." },
+          { en: "They asked whether or not we would join them.", tr: "Onlara katılıp katılmayacağımızı sordular." },
+        ],
+      },
+      {
+        heading: "Rica ve emirleri aktarmak",
+        text: "Rica, emir ve tavsiye aktarılırken zaman kaydırmayla uğraşmayız. Kalıp çok basittir: ask / tell / order / remind + kişi + to + V1. Olumsuz için “to”dan önce “not” gelir. “ask” rica, “tell” emir ya da talimat için kullanılır.",
+        table: {
+          head: ["Doğrudan", "Dolaylı"],
+          rows: [
+            ["“Please close the door.”", "She asked me to close the door."],
+            ["“Sit down!”", "The teacher told us to sit down."],
+            ["“Don't touch it!”", "He told me not to touch it."],
+            ["“Could you help me?”", "She asked me to help her."],
+            ["“Don't forget your passport.”", "Mum reminded me not to forget my passport."],
+          ],
+        },
+        examples: [
+          { en: "My boss asked me to send the report.", tr: "Patronum raporu göndermemi istedi." },
+          { en: "The doctor told him to stop smoking.", tr: "Doktor ona sigarayı bırakmasını söyledi." },
+          { en: "The police officer told us not to park there.", tr: "Polis memuru oraya park etmememizi söyledi." },
+          { en: "She asked me not to tell anyone.", tr: "Kimseye söylememi rica etti." },
+        ],
+        tip: "Olumsuz emirde “don't” kullanılmaz: “He told me don't go” yanlış, “He told me not to go” doğrudur.",
+      },
+      {
+        heading: "Kibar dolaylı sorular",
+        text: "Dolaylı soru düzeni sadece aktarımda değil, kibar soru sorarken de kullanılır: “Could you tell me...?”, “Do you know...?”, “I wonder...”. Burada da özne fiilden önce gelir ve zaman kaydırma yapılmaz.",
+        examples: [
+          { en: "Could you tell me where the bank is?", tr: "Bankanın nerede olduğunu söyleyebilir misiniz?" },
+          { en: "Do you know what time the train leaves?", tr: "Trenin saat kaçta kalktığını biliyor musunuz?" },
+          { en: "I wonder if she has received my email.", tr: "E-postamı alıp almadığını merak ediyorum." },
+          { en: "Can you tell me how much this costs?", tr: "Bunun ne kadar olduğunu söyleyebilir misiniz?" },
+        ],
+      },
+    ],
+    mistakes: [
+      { wrong: "She asked me where did I live.", right: "She asked me where I lived.", note: "Dolaylı soruda “did” kullanılmaz ve özne fiilden önce gelir." },
+      { wrong: "He asked me was I tired.", right: "He asked me if I was tired.", note: "Evet/hayır soruları “if” veya “whether” ile aktarılır ve soru düzeni kalkar." },
+      { wrong: "The teacher told us don't talk.", right: "The teacher told us not to talk.", note: "Olumsuz emir “not to + V1” ile aktarılır." },
+      { wrong: "Could you tell me where is the station?", right: "Could you tell me where the station is?", note: "Kibar dolaylı sorularda da fiil sona gider." },
+      { wrong: "She asked to me to help her.", right: "She asked me to help her.", note: "“ask” fiilinden sonra kişi doğrudan gelir, “to me” denmez." },
+    ],
+    questions: [
+      { type: "choice", prompt: "“Where are you going?” → She asked me where ___.", options: ["was I going", "I was going", "I am going", "did I go"], answer: "I was going", explanation: "Dolaylı soruda özne fiilden önce gelir ve zaman kayar: I was going." },
+      { type: "choice", prompt: "“Do you speak French?” → He asked me ___ French.", options: ["do I speak", "if I spoke", "that I spoke", "if did I speak"], answer: "if I spoke", explanation: "Evet/hayır sorusu “if” ile aktarılır; “do” düşer." },
+      { type: "choice", prompt: "“Don't be late!” → My father told me ___ late.", options: ["don't be", "not be", "not to be", "to not being"], answer: "not to be", explanation: "Olumsuz emir: tell + kişi + not to + V1." },
+      { type: "choice", prompt: "Could you tell me what time ___?", options: ["does the shop close", "the shop closes", "closes the shop", "did the shop close"], answer: "the shop closes", explanation: "Kibar dolaylı soruda düz cümle düzeni kullanılır: özne + fiil." },
+      { type: "choice", prompt: "“Please wait here.” → The nurse ___ us to wait there.", options: ["said", "asked", "spoke", "suggested"], answer: "asked", explanation: "Rica: ask + kişi + to V1. “said us” yanlıştır." },
+      { type: "choice", prompt: "“Have you ever been to Japan?” → She asked me ___ to Japan.", options: ["if I had ever been", "had I ever been", "if I have ever went", "whether have I been"], answer: "if I had ever been", explanation: "Present Perfect → Past Perfect, soru düzeni kalkar." },
+      { type: "fill", prompt: "“Can you swim?” → He asked me ___ I could swim.", answers: ["if", "whether"], explanation: "Evet/hayır soruları “if” ya da “whether” ile aktarılır." },
+      { type: "fill", prompt: "“Turn off your phones.” → The teacher told us ___ turn off our phones.", answers: ["to"], explanation: "Emir: tell + kişi + to V1." },
+      { type: "fill", prompt: "“Why did you call?” → She asked me why I ___ called.", answers: ["had"], explanation: "Past Simple soru → Past Perfect: why I had called." },
+      { type: "order", prompt: "Bana nerede çalıştığımı sordu.", words: ["He", "asked", "me", "where", "I", "worked"], explanation: "Soru kelimesi + özne + fiil." },
+      { type: "order", prompt: "Kimseye söylemememi rica etti.", words: ["She", "asked", "me", "not", "to", "tell", "anyone"], explanation: "Olumsuz rica: ask + kişi + not to V1." },
+      { type: "order", prompt: "İstasyonun nerede olduğunu biliyor musunuz", words: ["Do", "you", "know", "where", "the", "station", "is"], explanation: "Kibar dolaylı soru: “where the station is” – fiil sonda." },
+    ],
+  },
+
+  // ───────────── 4. Reporting Verbs ─────────────
+  {
+    id: "reporting-verbs",
+    level: "B2",
+    title: "Aktarma Fiilleri",
+    titleEn: "Reporting Verbs (suggest, advise, deny, admit...)",
+    summary: "“said” yerine suggest, advise, deny, admit, promise gibi fiillerle sözleri daha doğal ve doğru aktarmayı öğrenin.",
+    keyPoints: [
+      "Her aktarma fiilinin kendine özgü bir kalıbı vardır; fiille birlikte ezberleyin.",
+      "fiil + to V1: agree, offer, promise, refuse, threaten.",
+      "fiil + kişi + to V1: advise, remind, warn, persuade, encourage.",
+      "fiil + V-ing: deny, admit, suggest, recommend.",
+      "fiil + edat + V-ing: apologise for, accuse sb of, insist on.",
+    ],
+    sections: [
+      {
+        heading: "Neden “said” yetmez?",
+        text: "Sürekli “He said... She said...” demek hem tekrar eder hem de konuşanın niyetini göstermez. Aktarma fiilleri bir sözün tavsiye mi, söz verme mi, reddetme mi olduğunu tek kelimeyle anlatır. Önemli olan, her fiilin arkasından hangi yapının geldiğini bilmektir.",
+        examples: [
+          { en: "“I'll definitely help you.” → She promised to help me.", tr: "Bana yardım edeceğine söz verdi." },
+          { en: "“I didn't take the money.” → He denied taking the money.", tr: "Parayı aldığını inkâr etti." },
+          { en: "“You should see a doctor.” → She advised me to see a doctor.", tr: "Bana doktora gitmemi tavsiye etti." },
+          { en: "“Let's go to the cinema.” → He suggested going to the cinema.", tr: "Sinemaya gitmeyi önerdi." },
+        ],
+      },
+      {
+        heading: "fiil + to V1 ve fiil + kişi + to V1",
+        text: "Bazı fiillerden hemen sonra “to + V1” gelir. Bazıları ise önce bir kişi, sonra “to + V1” ister. İkisini karıştırmamak gerekir: “She promised me to come” denmez, ama “She advised me to come” denir.",
+        table: {
+          head: ["Kalıp", "Fiiller", "Örnek"],
+          rows: [
+            ["fiil + to V1", "agree, offer, promise, refuse, threaten, decide", "He refused to pay."],
+            ["fiil + kişi + to V1", "advise, ask, tell, remind, warn, persuade, encourage, invite, order", "She reminded me to lock the door."],
+            ["fiil + kişi + not to V1", "warn, advise, tell, remind", "He warned us not to swim there."],
+          ],
+        },
+        examples: [
+          { en: "My neighbour offered to carry my bags.", tr: "Komşum çantalarımı taşımayı teklif etti." },
+          { en: "The workers threatened to go on strike.", tr: "İşçiler greve gitmekle tehdit etti." },
+          { en: "My friends persuaded me to apply for the job.", tr: "Arkadaşlarım beni işe başvurmaya ikna etti." },
+          { en: "The guide warned us not to leave our bags unattended.", tr: "Rehber çantalarımızı başıboş bırakmamamız konusunda bizi uyardı." },
+        ],
+        tip: "“offer” ve “promise” kendinizin yapacağı şeyler içindir, bu yüzden araya kişi girmez: “He offered to help me” (Bana yardım etmeyi teklif etti).",
+      },
+      {
+        heading: "fiil + V-ing ve fiil + edat + V-ing",
+        text: "deny, admit, suggest, recommend gibi fiillerden sonra V-ing gelir. Edat içeren fiillerden (apologise for, insist on, accuse someone of, blame someone for, congratulate someone on) sonra da her zaman V-ing kullanılır, çünkü edattan sonra fiil -ing alır.",
+        table: {
+          head: ["Kalıp", "Fiiller", "Örnek"],
+          rows: [
+            ["fiil + V-ing", "admit, deny, suggest, recommend, mention", "She admitted making a mistake."],
+            ["fiil + edat + V-ing", "apologise for, insist on, object to", "He apologised for being late."],
+            ["fiil + kişi + edat + V-ing", "accuse sb of, blame sb for, congratulate sb on, thank sb for", "They accused him of lying."],
+          ],
+        },
+        examples: [
+          { en: "The minister denied knowing anything about the deal.", tr: "Bakan anlaşmayla ilgili bir şey bildiğini inkâr etti." },
+          { en: "He admitted breaking the window.", tr: "Camı kırdığını itiraf etti." },
+          { en: "She insisted on paying for dinner.", tr: "Akşam yemeğini ödemekte ısrar etti." },
+          { en: "My parents congratulated me on passing my driving test.", tr: "Ailem ehliyet sınavını geçtiğim için beni tebrik etti." },
+          { en: "They blamed the driver for causing the accident.", tr: "Kazaya sebep olduğu için şoförü suçladılar." },
+        ],
+      },
+      {
+        heading: "suggest ve recommend: dikkat edilecek yapılar",
+        text: "“suggest” Türk öğrencilerin en çok hata yaptığı fiildir, çünkü Türkçedeki “bana ... yapmamı önerdi” yapısı İngilizcede “suggested me to” olarak çevrilir; bu yanlıştır. Doğru yapılar: suggest + V-ing ya da suggest + (that) + kişi + (should) + V1.",
+        table: {
+          head: ["Doğru", "Yanlış"],
+          rows: [
+            ["He suggested going out.", "He suggested to go out."],
+            ["He suggested (that) we go out.", "He suggested us to go out."],
+            ["He suggested (that) we should go out.", "He suggested me going out."],
+          ],
+        },
+        examples: [
+          { en: "My teacher suggested reading English novels.", tr: "Öğretmenim İngilizce roman okumayı önerdi." },
+          { en: "She suggested that I should talk to the manager.", tr: "Müdürle konuşmamı önerdi." },
+          { en: "The doctor recommended that he take a few days off.", tr: "Doktor onun birkaç gün izin almasını tavsiye etti." },
+        ],
+        tip: "“suggest” ve “recommend” asla “kişi + to V1” almaz. Kişiyi eklemek istiyorsanız “that” cümlesi kurun: “She suggested that I go.”",
+      },
+    ],
+    mistakes: [
+      { wrong: "He suggested me to take a taxi.", right: "He suggested that I take a taxi. / He suggested taking a taxi.", note: "“suggest” fiili “kişi + to V1” almaz." },
+      { wrong: "She denied to steal the money.", right: "She denied stealing the money.", note: "“deny” fiilinden sonra V-ing gelir." },
+      { wrong: "He apologised for be late.", right: "He apologised for being late.", note: "Edattan (for) sonra fiil her zaman -ing alır." },
+      { wrong: "They promised me to call.", right: "They promised to call me.", note: "“promise” ile genellikle “promise to V1” kalıbı kullanılır; kişi fiilden sonra gelir." },
+      { wrong: "She advised to me to rest.", right: "She advised me to rest.", note: "“advise” fiilinden sonra kişi doğrudan gelir, “to me” denmez." },
+    ],
+    questions: [
+      { type: "choice", prompt: "He denied ___ the documents.", options: ["to lose", "losing", "lose", "that losing"], answer: "losing", explanation: "deny + V-ing." },
+      { type: "choice", prompt: "My friend suggested ___ a break.", options: ["to take", "us to take", "taking", "take"], answer: "taking", explanation: "suggest + V-ing. “suggest + kişi + to V1” yanlıştır." },
+      { type: "choice", prompt: "The manager ___ to give us a pay rise.", options: ["promised", "advised", "suggested", "accused"], answer: "promised", explanation: "promise + to V1. advise kişi ister, suggest ve accuse “to V1” almaz." },
+      { type: "choice", prompt: "She apologised ___ the meeting.", options: ["to miss", "for missing", "of missing", "missing"], answer: "for missing", explanation: "apologise for + V-ing." },
+      { type: "choice", prompt: "They accused him ___ the car.", options: ["for stealing", "to steal", "of stealing", "on stealing"], answer: "of stealing", explanation: "accuse someone of + V-ing." },
+      { type: "choice", prompt: "“You should save some money.” → My dad ___ me to save some money.", options: ["suggested", "advised", "insisted", "admitted"], answer: "advised", explanation: "advise + kişi + to V1 kalıbı kullanılabilir; suggest bu kalıbı almaz." },
+      { type: "fill", prompt: "He admitted ___ (cheat) in the exam.", answers: ["cheating"], explanation: "admit + V-ing." },
+      { type: "fill", prompt: "The guide warned us ___ to go near the edge.", answers: ["not"], explanation: "Olumsuz uyarı: warn + kişi + not to V1." },
+      { type: "fill", prompt: "She insisted ___ paying the bill.", answers: ["on"], explanation: "insist on + V-ing." },
+      { type: "order", prompt: "Bana yardım etmeyi teklif etti.", words: ["She", "offered", "to", "help", "me"], explanation: "offer + to V1." },
+      { type: "order", prompt: "Bana kapıyı kilitlemem gerektiğini hatırlattı.", words: ["He", "reminded", "me", "to", "lock", "the", "door"], explanation: "remind + kişi + to V1." },
+      { type: "order", prompt: "Hata yaptığını itiraf etti.", words: ["She", "admitted", "making", "a", "mistake"], explanation: "admit + V-ing." },
+    ],
+  },
+]
+
+export default B2_1
