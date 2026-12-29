@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { LEVEL_COLORS, useLevelWords, wordKey } from '../data/words'
+import { LEVEL_COLORS, useWordsUpTo, wordKey } from '../data/words'
 import { useProgress } from '../progress'
 import Quiz, { QuizResult, type Miss } from '../components/Quiz'
 import { Loading, SpeakButton } from '../components/ui'
@@ -14,8 +14,8 @@ type Mode = 'cards' | 'list' | 'quiz' | 'result'
 export default function CategoryPage() {
   const { level: lv = 'A1', cat = '' } = useParams()
   const level = (LEVEL_ORDER.includes(lv as Level) ? lv : 'A1') as Level
-  const cats = useLevelWords(level)
-  const category = cats?.find((c) => c.id === cat)
+  const cats = useWordsUpTo(level)
+  const category = cats?.find((c) => c.level === level && c.id === cat)
   const { isKnown, setKnown, saveScore } = useProgress()
   const [mode, setMode] = useState<Mode>('cards')
   const [onlyNew, setOnlyNew] = useState(false)
@@ -32,7 +32,7 @@ export default function CategoryPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [category, onlyNew])
   const questions = useMemo(
-    () => (category ? vocabQuiz(category.words, category.words, Math.min(12, category.words.length)) : []),
+    () => (category ? vocabQuiz(category.words, category.words, Math.min(12, category.words.length), 'mixed', cats!.flatMap((c) => c.words)) : []),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [category, quizKey],
   )

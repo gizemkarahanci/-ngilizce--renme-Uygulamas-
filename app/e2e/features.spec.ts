@@ -333,6 +333,84 @@ test('AI sohbet: anahtar doğrulama, sohbet, düzeltme, XP ve geçmiş', async (
   await expect(page.locator('.chk.bad')).toContainText('I go')
 })
 
+for (const rejects of [false, true]) {
+  test(`AI sohbet: hızlı cevap için düşük düşünme düzeyi${rejects ? ' (model reddederse ayarsız dener)' : ''}`, async ({ page }) => {
+    await fakeGemini(page)
+    const levels: (string | undefined)[] = []
+    await page.route('**/v1beta/models?*', (route) => route.fulfill({ json: { models: [
+      { name: 'models/gemini-3.8-flash', supportedGenerationMethods: ['generateContent'] },
+    ] } }))
+    await page.route('**/*:generateContent', (route) => {
+      const level = route.request().postDataJSON().generationConfig.thinkingConfig?.thinkingLevel
+      levels.push(level)
+      if (rejects && level) return route.fulfill({ status: 400, json: { error: { message: 'Thinking level is not supported for this model.' } } })
+      return route.fallback()
+    })
+    await page.goto('/#/sohbet')
+    await page.locator('input[type=password]').fill(FAKE_KEY)
+    await page.getByRole('button', { name: 'Doğrula ve kaydet' }).click()
+    await page.getByRole('button', { name: '▶ Sohbeti başlat' }).click()
+    await expect(page.locator('.cmsg.ai').last()).toContainText('Hello! How are you today?')
+    expect(levels).toEqual(rejects ? ['LOW', undefined] : ['LOW'])
+  })
+}
+
+test('AI sohbet: eski kayıtlı anahtar kendiliğinden hızlı Flash-Lite modeline geçer', async ({ page }) => {
+  await fakeGemini(page)
+  await page.route('**/v1beta/models?*', (route) => route.fulfill({ json: { models: [
+    'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-4-flash-lite-preview',
+  ].map((n) => ({ name: `models/${n}`, supportedGenerationMethods: ['generateContent'] })) } }))
+  await page.goto('/#/sohbet')
+  await page.locator('input[type=password]').fill(FAKE_KEY)
+  await page.getByRole('button', { name: 'Doğrula ve kaydet' }).click()
+  await expect(page.getByRole('button', { name: '▶ Sohbeti başlat' })).toBeVisible()
+  // uygulamanın önceki sürümünün kaydettiği biçim
+  await page.evaluate((key) => {
+    const k = Object.keys(localStorage).find((x) => x.startsWith('mk-gemini-'))!
+    localStorage.setItem(k, JSON.stringify({ key, model: 'gemini-3.8-flash' }))
+  }, FAKE_KEY)
+  await page.reload()
+  await page.getByRole('button', { name: '⚙️ Ayarlar' }).click()
+  await expect(page.locator('.settings-bar b')).toHaveText('gemini-3.5-flash-lite')
+  await page.getByRole('button', { name: '⚙️ Ayarlar' }).click()
+  const req = page.waitForRequest('**/*:generateContent')
+  await page.getByRole('button', { name: '▶ Sohbeti başlat' }).click()
+  const sent = await req
+  expect(sent.url()).toContain('gemini-3.5-flash-lite')
+  expect(sent.headers()['x-goog-api-key']).toBe(FAKE_KEY)
+  expect(sent.postDataJSON().generationConfig.thinkingConfig.thinkingLevel).toBe('MINIMAL')
+  await expect(page.locator('.cmsg.ai').last()).toContainText('Hello! How are you today?')
+})
+
+for (const allBusy of [false, true]) {
+  test(`AI sohbet: model yoğunken (503) ${allBusy ? 'hepsi yoğunsa Türkçe hata gösterir' : 'başka model cevap verir'}`, async ({ page }) => {
+    await fakeGemini(page)
+    await page.route('**/v1beta/models?*', (route) => route.fulfill({ json: { models: [
+      'gemini-3.8-flash', 'gemini-3.1-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.6-flash',
+    ].map((n) => ({ name: `models/${n}`, supportedGenerationMethods: ['generateContent'] })) } }))
+    const tried: string[] = []
+    await page.route('**/*:generateContent', (route) => {
+      const model = route.request().url().match(/models\/(.+):/)![1]
+      tried.push(model)
+      if (allBusy || model !== 'gemini-3.8-flash') return route.fulfill({ status: 503, json: { error: { message: 'high demand' } } })
+      return route.fallback()
+    })
+    await page.goto('/#/sohbet')
+    await page.locator('input[type=password]').fill(FAKE_KEY)
+    await page.getByRole('button', { name: 'Doğrula ve kaydet' }).click()
+    await page.locator('.chat-input input').fill('Hello there')
+    await page.getByRole('button', { name: 'Gönder ➤' }).click()
+    if (allBusy) {
+      await expect(page.locator('.chat-error')).toContainText('çok yoğun')
+      await expect(page.locator('.chat-input input')).toHaveValue('Hello there')
+    } else {
+      await expect(page.locator('.cmsg.ai').last()).toContainText('Hello! How are you today?')
+      await expect(page.locator('.chat-error')).toHaveCount(0)
+    }
+    expect(tried).toEqual(['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-3.8-flash'])
+  })
+}
+
 test('AI sohbet: limit dolunca hata gösterir, mesaj kaybolmaz', async ({ page }) => {
   await fakeGemini(page, { fail: 429 })
   await page.goto('/#/sohbet')

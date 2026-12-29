@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { Word } from '../types'
+import { sharesMeaning } from '../lib/meaning'
 import { shuffle } from '../lib/utils'
 import { useProgress } from '../progress'
 
@@ -17,7 +18,7 @@ export default function SpeedRound({ words, onFinish, onExit }: Props) {
   const deck = useMemo(() => shuffle(words).map((w, i, arr) => {
     const honest = Math.random() < 0.5
     const other = arr[(i + 1 + Math.floor(Math.random() * (arr.length - 1))) % arr.length]
-    return { w, shown: honest || other.tr === w.tr ? w.tr : other.tr }
+    return { w, shown: honest || sharesMeaning(other.tr, w.tr) ? w.tr : other.tr }
   }), [words])
   const [i, setI] = useState(0)
   const [left, setLeft] = useState(DURATION)

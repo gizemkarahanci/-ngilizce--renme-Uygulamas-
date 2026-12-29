@@ -73,6 +73,18 @@ export function useLevelWords(level: Level) {
   return data?.level === level ? data.cats : null
 }
 
+// Categories of this level and all levels below it.
+export function useWordsUpTo(level: Level) {
+  const [data, setData] = useState<{ level: Level; cats: Category[] } | null>(null)
+  useEffect(() => {
+    let alive = true
+    Promise.all(LEVEL_ORDER.slice(0, LEVEL_ORDER.indexOf(level) + 1).map(loadLevel))
+      .then((lists) => alive && setData({ level, cats: lists.flat() }))
+    return () => { alive = false }
+  }, [level])
+  return data?.level === level ? data.cats : null
+}
+
 export function useAllWords() {
   const [all, setAll] = useState<Record<Level, Category[]> | null>(null)
   useEffect(() => {

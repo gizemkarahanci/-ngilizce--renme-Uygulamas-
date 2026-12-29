@@ -43,29 +43,42 @@ async function call(path: string, key: string, init?: RequestInit) {
     const msg: string = body?.error?.message ?? ''
     if (res.status === 429) throw new GeminiError('Ücretsiz kullanım limiti doldu. Bir dakika bekleyip tekrar dene (günlük limit dolduysa yarın sıfırlanır).', 429)
     if (res.status === 400 && /api key/i.test(msg)) throw new GeminiError('API anahtarı geçersiz. Anahtarı kontrol edip yeniden gir.', 400)
+    if (res.status === 503) throw new GeminiError('Google’ın yapay zekâ sunucuları şu an çok yoğun. Mesajın duruyor, bir iki dakika sonra tekrar gönder.', 503)
     if (res.status === 403) throw new GeminiError('Bu anahtarın Gemini API erişimi yok. AI Studio’da yeni bir anahtar oluştur.', 403)
     throw new GeminiError(`Gemini hatası (${res.status}): ${msg || res.statusText}`, res.status)
   }
   return res.json()
 }
 
+const version = (model: string) => parseFloat(model.match(/^gemini-(\d+(?:\.\d+)?)/)?.[1] ?? '0')
+
+// Raise this when pickModel's preference changes: saved keys then get a new model automatically.
+export const MODEL_PICK = 2
+
 // Pick the best available fast model for this key, so the app keeps working as model names change.
+// Flash-Lite (version 3 and up) comes first because chat needs quick replies; otherwise the newest Flash.
 export async function pickModel(key: string): Promise<string> {
+  return (await rankModels(key))[0]
+}
+
+// All suitable models for this key, best first.
+async function rankModels(key: string): Promise<string[]> {
   const data = await call('models?pageSize=200', key)
   const models: { name: string; supportedGenerationMethods?: string[] }[] = data.models ?? []
   const usable = models
     .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
     .map((m) => m.name.replace(/^models\//, ''))
-    .filter((n) => /^gemini-/.test(n) && /flash/.test(n) && !/(image|tts|audio|live|thinking|exp|preview|lite)/.test(n))
+    .filter((n) => /^gemini-/.test(n) && /flash/.test(n) && !/(image|tts|audio|live|thinking|exp|preview)/.test(n))
+    .filter((n) => !/lite/.test(n) || version(n) >= 3)
   if (!usable.length) {
     const any = models.find((m) => m.supportedGenerationMethods?.includes('generateContent') && /^models\/gemini-/.test(m.name))
     if (!any) throw new GeminiError('Bu anahtarla kullanılabilir bir Gemini modeli bulunamadı.')
-    return any.name.replace(/^models\//, '')
+    return [any.name.replace(/^models\//, '')]
   }
-  // highest version number first, prefer non-dated aliases
-  const ver = (n: string) => parseFloat(n.match(/gemini-(\d+(?:\.\d+)?)/)?.[1] ?? '0')
-  usable.sort((a, b) => ver(b) - ver(a) || a.length - b.length)
-  return usable[0]
+  // Flash-Lite first, then highest version number, prefer non-dated aliases
+  const lite = (n: string) => Number(/lite/.test(n))
+  usable.sort((a, b) => lite(b) - lite(a) || version(b) - version(a) || a.length - b.length)
+  return usable
 }
 
 const schema = {
@@ -98,14 +111,39 @@ Rules:
 - Never ask for or repeat personal data such as full names, addresses, phone numbers or company information.`
 }
 
+// Gemini 3+ Flash models "think" at medium/high level by default, which makes chat replies slow.
+// Older models don't know thinkingLevel, so it is only sent to version 3 and up.
+const thinkingLevel = (model: string) => (version(model) < 3 ? null : /lite/.test(model) ? 'MINIMAL' : 'LOW')
+
+// When the chosen model is overloaded (503), try up to two other models before giving up.
 export async function tutorReply(key: string, model: string, system: string, history: ChatTurn[]): Promise<TutorReply> {
-  const data = await call(`models/${encodeURIComponent(model)}:generateContent`, key, {
+  try {
+    return await replyFrom(key, model, system, history)
+  } catch (err) {
+    if (!(err instanceof GeminiError) || err.status !== 503) throw err
+    const others = (await rankModels(key).catch(() => [])).filter((m) => m !== model).slice(0, 2)
+    for (const other of others) {
+      try { return await replyFrom(key, other, system, history) } catch { /* try the next one */ }
+    }
+    throw err
+  }
+}
+
+async function replyFrom(key: string, model: string, system: string, history: ChatTurn[]): Promise<TutorReply> {
+  const generate = (extra: object) => call(`models/${encodeURIComponent(model)}:generateContent`, key, {
     method: 'POST',
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
       contents: history.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
-      generationConfig: { temperature: 0.8, responseMimeType: 'application/json', responseSchema: schema },
+      generationConfig: { temperature: 0.8, responseMimeType: 'application/json', responseSchema: schema, ...extra },
     }),
+  })
+  const level = thinkingLevel(model)
+  const fast = level ? { thinkingConfig: { thinkingLevel: level } } : {}
+  const data = await generate(fast).catch((err) => {
+    // a model that rejects the setting still answers without it, just slower
+    if (err instanceof GeminiError && err.status === 400 && /thinking/i.test(err.message)) return generate({})
+    throw err
   })
   const text: string = data.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? '').join('') ?? ''
   if (!text) {

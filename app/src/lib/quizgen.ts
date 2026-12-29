@@ -1,4 +1,5 @@
 import type { GrammarTopic, Question, Verb, Word } from '../types'
+import { isSynonym, sharesMeaning } from './meaning'
 import { escapeRe, sample, shuffle } from './utils'
 
 const blankWord = (w: Word) => {
@@ -8,36 +9,39 @@ const blankWord = (w: Word) => {
 
 export type VocabMode = 'mixed' | 'en-tr' | 'tr-en' | 'spell' | 'context'
 
-function distractors(w: Word, pool: Word[], field: 'en' | 'tr') {
+function distractors(w: Word, pool: Word[], known: Word[], field: 'en' | 'tr') {
+  // a word that shares a meaning would be a second right answer
+  const wrong = (o: Word) => o.en !== w.en && !sharesMeaning(o.tr, w.tr)
+  const rest = pool.filter(wrong)
   // prefer same part of speech so options look plausible
-  const same = pool.filter((o) => o.en !== w.en && o.type === w.type && o[field] !== w[field])
-  const rest = pool.filter((o) => o.en !== w.en && o[field] !== w[field])
+  const same = rest.filter((o) => o.type === w.type)
   const picked = new Set<string>()
-  for (const o of [...shuffle(same), ...shuffle(rest)]) {
+  for (const o of [...shuffle(same), ...shuffle(rest), ...shuffle(known.filter(wrong))]) {
     picked.add(o[field])
     if (picked.size === 3) break
   }
   return [...picked]
 }
 
-export function vocabQuestion(w: Word, pool: Word[], mode: Exclude<VocabMode, 'mixed'>): Question {
+// pool: where wrong options come from. known: every word the learner may know, searched for synonyms.
+export function vocabQuestion(w: Word, pool: Word[], mode: Exclude<VocabMode, 'mixed'>, known: Word[] = pool): Question {
   if (mode === 'context') {
     const b = blankWord(w)
     if (b) return { type: 'fill', prompt: b.prompt, answers: [b.answer], hint: w.tr, explanation: `${w.en} = ${w.tr} · ${w.exampleTr}` }
     mode = 'tr-en'
   }
   if (mode === 'spell') {
-    return { type: 'fill', prompt: `“${w.tr}” → ___`, answers: [w.en], hint: `${w.en[0]}${'·'.repeat(Math.max(0, w.en.length - 1))}`, explanation: w.example }
+    return { type: 'fill', prompt: `“${w.tr}” → ___`, answers: [w.en, ...known.filter((o) => isSynonym(w, o)).map((o) => o.en)], hint: `${w.en[0]}${'·'.repeat(Math.max(0, w.en.length - 1))}`, explanation: w.example }
   }
   if (mode === 'tr-en') {
-    return { type: 'choice', prompt: `“${w.tr}” kelimesinin İngilizcesi hangisi?`, options: shuffle([w.en, ...distractors(w, pool, 'en')]), answer: w.en, explanation: `${w.example} — ${w.exampleTr}` }
+    return { type: 'choice', prompt: `“${w.tr}” kelimesinin İngilizcesi hangisi?`, options: shuffle([w.en, ...distractors(w, pool, known, 'en')]), answer: w.en, explanation: `${w.example} — ${w.exampleTr}` }
   }
-  return { type: 'choice', prompt: `“${w.en}” ne demek?`, options: shuffle([w.tr, ...distractors(w, pool, 'tr')]), answer: w.tr, explanation: `${w.example} — ${w.exampleTr}` }
+  return { type: 'choice', prompt: `“${w.en}” ne demek?`, options: shuffle([w.tr, ...distractors(w, pool, known, 'tr')]), answer: w.tr, explanation: `${w.example} — ${w.exampleTr}` }
 }
 
-export function vocabQuiz(words: Word[], pool: Word[], n: number, mode: VocabMode = 'mixed'): Question[] {
+export function vocabQuiz(words: Word[], pool: Word[], n: number, mode: VocabMode = 'mixed', known: Word[] = pool): Question[] {
   const modes: Exclude<VocabMode, 'mixed'>[] = ['en-tr', 'tr-en', 'context', 'en-tr', 'tr-en', 'spell']
-  return sample(words, n).map((w, i) => vocabQuestion(w, pool, mode === 'mixed' ? modes[i % modes.length] : mode))
+  return sample(words, n).map((w, i) => vocabQuestion(w, pool, mode === 'mixed' ? modes[i % modes.length] : mode, known))
 }
 
 export function grammarQuiz(topics: GrammarTopic[], n: number, only?: Question['type']): Question[] {
@@ -69,7 +73,7 @@ export function verbQuestion(v: Verb, pool: Verb[], mode: Exclude<VerbMode, 'mix
   }
   if (mode === 'meaning') {
     const opts = new Set([v.tr])
-    for (const o of shuffle(pool)) { if (opts.size >= 4) break; opts.add(o.tr) }
+    for (const o of shuffle(pool)) { if (opts.size >= 4) break; if (!sharesMeaning(o.tr, v.tr)) opts.add(o.tr) }
     return { type: 'choice', prompt: `“${v.v1} – ${v.v2} – ${v.v3}” ne demek?`, options: shuffle([...opts]), answer: v.tr }
   }
   const field = mode

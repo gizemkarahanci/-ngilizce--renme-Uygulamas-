@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { getActivity } from '../data/activities'
 import { GRAMMAR_BY_LEVEL, isReady } from '../data/grammar'
-import { useLevelWords } from '../data/words'
+import { useWordsUpTo } from '../data/words'
 import { IRREGULAR, REGULAR } from '../data/verbs'
 import { useProgress } from '../progress'
 import Quiz, { QuizResult, type Miss } from '../components/Quiz'
@@ -10,17 +10,13 @@ import MatchGame from '../components/MatchGame'
 import SpeedRound from '../components/SpeedRound'
 import { Loading } from '../components/ui'
 import { grammarQuiz, verbQuiz, vocabQuiz } from '../lib/quizgen'
+import { distinctMeanings } from '../lib/meaning'
 import { pctOf, sample, shuffle } from '../lib/utils'
-import { LEVEL_ORDER, type Level, type Question, type Word } from '../types'
+import { LEVEL_ORDER, type Level, type Question } from '../types'
 
 const verbsUpTo = (level: Level) => {
   const max = LEVEL_ORDER.indexOf(level)
   return [...IRREGULAR, ...REGULAR].filter((v) => LEVEL_ORDER.indexOf(v.level) <= max)
-}
-
-function uniqueTr(words: Word[]) {
-  const seen = new Set<string>()
-  return words.filter((w) => (seen.has(w.tr) ? false : (seen.add(w.tr), true)))
 }
 
 export default function ActivityRun() {
@@ -29,28 +25,29 @@ export default function ActivityRun() {
   const info = getActivity(kind)
   const navigate = useNavigate()
   const { saveScore } = useProgress()
-  const cats = useLevelWords(level)
+  const cats = useWordsUpTo(level)
   const [run, setRun] = useState(0)
   const [result, setResult] = useState<{ correct: number; total: number; misses: Miss[] } | null>(null)
 
-  const words = useMemo(() => cats?.flatMap((c) => c.words) ?? [], [cats])
+  const words = useMemo(() => cats?.filter((c) => c.level === level).flatMap((c) => c.words) ?? [], [cats, level])
+  const known = useMemo(() => cats?.flatMap((c) => c.words) ?? [], [cats])
   const topics = GRAMMAR_BY_LEVEL[level].filter(isReady)
 
   const content = useMemo(() => {
     if (!info || !words.length) return null
     switch (info.kind) {
-      case 'kelime-testi': return { questions: vocabQuiz(words, words, 15) }
-      case 'yazim': return { questions: vocabQuiz(words, words, 12, 'spell') }
-      case 'baglam': return { questions: vocabQuiz(words, words, 12, 'context') }
+      case 'kelime-testi': return { questions: vocabQuiz(words, words, 15, 'mixed', known) }
+      case 'yazim': return { questions: vocabQuiz(words, words, 12, 'spell', known) }
+      case 'baglam': return { questions: vocabQuiz(words, words, 12, 'context', known) }
       case 'gramer-testi': return { questions: grammarQuiz(topics, 15) }
       case 'bosluk': return { questions: grammarQuiz(topics, 12, 'fill') }
       case 'cumle-kurma': return { questions: grammarQuiz(topics, 10, 'order') }
       case 'fiil-testi': return { questions: verbQuiz(verbsUpTo(level), 15) }
       case 'seviye-sinavi': {
-        const qs: Question[] = [...grammarQuiz(topics, 12), ...vocabQuiz(words, words, 8), ...verbQuiz(verbsUpTo(level), 5)]
+        const qs: Question[] = [...grammarQuiz(topics, 12), ...vocabQuiz(words, words, 8, 'mixed', known), ...verbQuiz(verbsUpTo(level), 5)]
         return { questions: shuffle(qs) }
       }
-      case 'eslestirme': return { words: sample(uniqueTr(words), 18) }
+      case 'eslestirme': return { words: distinctMeanings(shuffle(words)).slice(0, 18) }
       case 'hizli-tur': return { words: sample(words, 80) }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

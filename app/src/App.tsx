@@ -162,7 +162,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ProgressProvider>
-        <HashRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <HashRouter>
           <Shell />
         </HashRouter>
       </ProgressProvider>

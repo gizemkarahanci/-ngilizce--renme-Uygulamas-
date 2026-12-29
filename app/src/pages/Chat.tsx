@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useAuth } from '../auth'
 import { useProgress } from '../progress'
-import { GeminiError, pickModel, systemPrompt, tutorReply, type ChatTurn, type Correction } from '../lib/gemini'
+import { GeminiError, MODEL_PICK, pickModel, systemPrompt, tutorReply, type ChatTurn, type Correction } from '../lib/gemini'
 import { SpeakButton } from '../components/ui'
 import { LEVEL_ORDER, type Level } from '../types'
 
@@ -107,7 +107,7 @@ export default function Chat() {
   const { user } = useAuth()
   const { addXp } = useProgress()
   const uid = user!.id
-  const [cfg, setCfg] = useState<{ key: string; model: string } | null>(() => readJSON(keyStore(uid), null))
+  const [cfg, setCfg] = useState<{ key: string; model: string; pick?: number } | null>(() => readJSON(keyStore(uid), null))
   const [topic, setTopic] = useState(TOPICS[0])
   const [level, setLevel] = useState<Level>(user!.level)
   const [msgs, setMsgs] = useState<Msg[]>([])
@@ -120,6 +120,19 @@ export default function Chat() {
   const endRef = useRef<HTMLDivElement>(null)
 
   const [loadedTopic, setLoadedTopic] = useState<string | null>(null)
+
+  // key saved by an older version of the app: switch it to the currently preferred model
+  useEffect(() => {
+    if (!cfg || cfg.pick === MODEL_PICK) return
+    let alive = true
+    pickModel(cfg.key).then((model) => {
+      if (!alive) return
+      const c = { key: cfg.key, model, pick: MODEL_PICK }
+      localStorage.setItem(keyStore(uid), JSON.stringify(c))
+      setCfg(c)
+    }).catch(() => { /* keep the old model, try again next time */ })
+    return () => { alive = false }
+  }, [cfg, uid])
 
   // load saved conversation for this topic
   useEffect(() => {
@@ -167,7 +180,7 @@ export default function Chat() {
   }
 
   function saveCfg(key: string, model: string) {
-    const c = { key, model }
+    const c = { key, model, pick: MODEL_PICK }
     localStorage.setItem(keyStore(uid), JSON.stringify(c))
     setCfg(c)
     setSettings(false)
