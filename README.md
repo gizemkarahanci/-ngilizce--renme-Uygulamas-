@@ -22,7 +22,7 @@
 **Komut satırı:**
 
 ```bash
-git clone https://github.com/gizemkarahanci/-ngilizce--renme-Uygulamas-.git mysteryk
+git clone https://github.com/gizemkarahanci/MysteryK-Ingilizce-Ogrenme.git mysteryk
 cd mysteryk/app
 npm install
 npm run dev
