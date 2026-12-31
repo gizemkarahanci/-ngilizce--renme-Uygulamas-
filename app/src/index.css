@@ -132,9 +132,10 @@ kbd { font-family: var(--font); font-size: .72rem; min-width: 24px; height: 24px
   border-right: 1px solid var(--border);
   display: flex; flex-direction: column; gap: 24px; z-index: 20; overflow-y: auto;
 }
-.brand { display: flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; }
-.brand-ad { display: grid; line-height: 1.1; } .brand-ad small { font-size: .62em; font-weight: 700; letter-spacing: 0; color: inherit; }
-.brand b { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 1.45rem; }
+/* MysteryK yazısı bütün projelerde aynıdır: Outfit, renkli K, altında uygulamanın adı. */
+.brand-ad { display: grid; font-family: 'Outfit', var(--display); font-weight: 700; line-height: 1.05; letter-spacing: -.01em; } .brand-ad b { font-weight: inherit; } .brand-ad small { font-size: .62em; font-weight: 500; letter-spacing: .01em; }
+.brand small { color: var(--muted); } .brand b { color: #9333ea; } :root[data-theme='dark'] .brand b { color: #c084fc; }
 .logo-svg { flex: none; filter: drop-shadow(0 6px 14px rgba(124, 58, 237, .4)); }
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; }
 .nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; position: relative; }
@@ -235,7 +236,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
 .auth-art { position: relative; overflow: hidden; background: var(--brand-grad); color: #fff; padding: 44px clamp(28px, 5vw, 70px); display: flex; flex-direction: column; }
 .auth-art::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 50%; right: -180px; top: -160px; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 70%); }
 .auth-art::after { content: ''; position: absolute; width: 420px; height: 420px; border-radius: 50%; left: -160px; bottom: -160px; background: radial-gradient(circle, rgba(253, 230, 138, .3), transparent 70%); }
-.auth-brand { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 1.8rem; font-weight: 800; position: relative; z-index: 1; }
+.auth-brand { display: flex; align-items: center; gap: 14px; font-size: 1.8rem; position: relative; z-index: 1; }
 .auth-brand b { color: #fde68a; }
 .auth-copy { margin: auto 0; position: relative; z-index: 1; max-width: 520px; }
 .auth-copy h1 { font-size: clamp(2.4rem, 4.6vw, 3.8rem); color: #fff; }
