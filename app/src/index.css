@@ -804,6 +804,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 4%, transparen
   .mobile-top .logo-svg { display: none; }
   .speed-actions { gap: 10px; }
   .speed-actions .btn { padding-inline: 12px; }
+  .speed-actions kbd { display: none; } /* dar telefonda klavye ipucu gereksiz yer kaplar */
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .stat-card { padding: 12px; gap: 10px; }
   .stat-card > * { min-width: 0; }
