@@ -14,6 +14,9 @@ export type Question =
       prompt: string // must contain ___ exactly once
       answers: string[] // accepted answers, compared case-insensitively
       hint?: string
+      tr?: string // Turkish meaning of the whole sentence
+      form?: boolean // the word in parentheses must be changed to fit
+      ask?: string // Turkish instruction, when the default one is not specific enough
       explanation?: string
     }
   | {

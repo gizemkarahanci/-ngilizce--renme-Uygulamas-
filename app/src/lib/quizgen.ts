@@ -28,11 +28,11 @@ function distractors(w: Word, pool: Word[], known: Word[], field: 'en' | 'tr') {
 export function vocabQuestion(w: Word, pool: Word[], mode: Exclude<VocabMode, 'mixed'>, known: Word[] = pool): Question {
   if (mode === 'context') {
     const b = blankWord(w)
-    if (b) return { type: 'fill', prompt: b.prompt, answers: [b.answer], hint: w.tr, explanation: `${w.en} = ${w.tr} · ${w.exampleTr}` }
+    if (b) return { type: 'fill', prompt: b.prompt, answers: [b.answer], hint: w.tr, tr: w.exampleTr, explanation: `${w.en} = ${w.tr} · ${w.exampleTr}` }
     mode = 'tr-en'
   }
   if (mode === 'spell') {
-    return { type: 'fill', prompt: `“${w.tr}” → ___`, answers: [w.en, ...known.filter((o) => isSynonym(w, o)).map((o) => o.en)], hint: `${w.en[0]}${'·'.repeat(Math.max(0, w.en.length - 1))}`, explanation: w.example }
+    return { type: 'fill', ask: 'Bu kelimenin İngilizcesini yaz', prompt: `“${w.tr}” → ___`, answers: [w.en, ...known.filter((o) => isSynonym(w, o)).map((o) => o.en)], hint: `${w.en[0]}${'·'.repeat(Math.max(0, w.en.length - 1))}`, explanation: w.example }
   }
   if (mode === 'tr-en') {
     return { type: 'choice', prompt: `“${w.tr}” kelimesinin İngilizcesi hangisi?`, options: shuffle([w.en, ...distractors(w, pool, known, 'en')]), answer: w.en, explanation: `${w.example} — ${w.exampleTr}` }
@@ -67,6 +67,8 @@ export function verbQuestion(v: Verb, pool: Verb[], mode: Exclude<VerbMode, 'mix
         type: 'fill',
         prompt: sentence.replace(m[0], '___') + ` (${v.v1})`,
         answers: forms(useV3 ? v.v3 : v.v2),
+        tr: useV3 ? v.ex3tr : v.ex2tr,
+        ask: `“${v.v1}” fiilinin ${useV3 ? 'V3 (past participle)' : 'V2 (geçmiş zaman)'} halini yaz`,
         explanation: `${useV3 ? 'V3' : 'V2'}: ${v.v1} → ${useV3 ? v.v3 : v.v2}. ${useV3 ? v.ex3tr : v.ex2tr}`,
       }
     }
