@@ -30,16 +30,13 @@ test('fiil sorusu hangi halin istendiğini söyler', () => {
   }
 })
 
-test('boşluk sorusunda Türkçe anlam ve ilk harf istenince açılır @mobil', async ({ page }) => {
+test('boşluk sorusunda Türkçe anlam görünür, ilk harf istenince açılır @mobil', async ({ page }) => {
   await open(page)
   await page.goto(`/#/gramer/${topic.id}`)
   await page.getByRole('button', { name: /test/i }).first().click()
   for (const q of topic.questions!) {
     if (q.type === 'fill') {
-      await expect(page.locator('.fill-tr')).toHaveCount(0) // istenmeden açılmaz
-      await page.getByRole('button', { name: 'Türkçesini göster' }).click()
       await expect(page.locator('.fill-tr')).toContainText(q.tr!)
-      await expect(page.locator('.fill-input')).toBeFocused()
       await expect(page.locator('.letter-hint')).toHaveCount(0)
       await page.getByRole('button', { name: 'İlk harfi göster' }).focus()
       await page.keyboard.press('Enter')
@@ -53,4 +50,18 @@ test('boşluk sorusunda Türkçe anlam ve ilk harf istenince açılır @mobil', 
     await page.getByRole('button', { name: /Devam|Sonuçları gör/ }).click()
   }
   await expect(page.locator('.result')).toBeVisible()
+})
+
+test('kelime ipucu yalnızca istenince açılır @mobil', async ({ page }) => {
+  await open(page)
+  await page.goto('/#/etkinlikler/baglam/A1')
+  await expect(page.locator('.fill-tr')).toBeVisible()
+  await expect(page.locator('.hint')).toHaveCount(0)
+  await page.getByRole('button', { name: 'İpucu göster' }).click()
+  await expect(page.locator('.hint')).toBeVisible()
+  await expect(page.locator('.fill-input')).toBeFocused()
+  await page.locator('.fill-input').fill('zz')
+  await page.getByRole('button', { name: 'Kontrol et' }).click()
+  await page.getByRole('button', { name: 'Devam' }).click()
+  await expect(page.locator('.hint')).toHaveCount(0) // sonraki soruda yine kapalı
 })

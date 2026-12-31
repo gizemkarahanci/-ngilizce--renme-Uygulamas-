@@ -57,7 +57,7 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
   const [typed, setTyped] = useState('')
   const [picked, setPicked] = useState<number[]>([])
   const [showLetter, setShowLetter] = useState(false)
-  const [showMeaning, setShowMeaning] = useState(false)
+  const [showHint, setShowHint] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const q = questions[index]
@@ -104,7 +104,7 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
     setTyped('')
     setPicked([])
     setShowLetter(false)
-    setShowMeaning(false)
+    setShowHint(false)
   }
 
   // Keyboard: Enter = check / continue, 1-4 = pick option
@@ -158,12 +158,8 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
             ))}
           </h2>
         )}
-        {q.type === 'fill' && (showMeaning || (result !== null && !q.explanation?.includes(q.tr ?? ''))) && (
-          <>
-            {q.tr && <p className="fill-tr"><b>Türkçesi:</b> {q.tr}</p>}
-            {wordHint && <p className="hint">💡 {wordHint}</p>}
-          </>
-        )}
+        {q.type === 'fill' && q.tr && <p className="fill-tr"><b>Türkçesi:</b> {q.tr}</p>}
+        {showHint && wordHint && <p className="hint">💡 {wordHint}</p>}
 
         {q.type === 'choice' && (
           <div className={`options ${q.options.every((o) => o.length < 18) ? 'grid2' : ''}`}>
@@ -198,7 +194,7 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
         )}
         {q.type === 'fill' && result === null && (
           <div className="help-row">
-            {(q.tr || wordHint) && !showMeaning && <button className="btn ghost help-btn" onClick={() => { setShowMeaning(true); inputRef.current?.focus() }}>💡 {q.tr ? 'Türkçesini göster' : 'İpucu göster'}</button>}
+            {wordHint && !showHint && <button className="btn ghost help-btn" onClick={() => { setShowHint(true); inputRef.current?.focus() }}>💡 İpucu göster</button>}
             {showLetter
               ? <p className="letter-hint" role="status">{letterHint(q.answers[0])}</p>
               : <button className="btn ghost help-btn" onClick={() => { setShowLetter(true); inputRef.current?.focus() }}>🔤 İlk harfi göster</button>}
