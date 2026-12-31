@@ -10,19 +10,19 @@ import { LEVEL_ORDER, type Level, type Verb } from '../types'
 type Tab = 'guide' | 'irregular' | 'regular' | 'tests'
 
 const USAGE = [
-  { form: 'V1', color: '#10b981', name: 'Yalın hal (base form)', uses: [
+  { form: 'V1', color: '#047857', name: 'Yalın hal (base form)', uses: [
     ['Geniş zaman (Present Simple)', 'I work every day. / She works.'],
     ['Emir cümleleri', 'Open the door.'],
     ['Modal fiillerden sonra (can, must, will, should…)', 'You should go.'],
     ['do / does / did ile olumsuz ve soru', "Did you see it? / I didn't go."],
     ['to + V1 (mastar)', 'I want to learn English.'],
   ] },
-  { form: 'V2', color: '#3b82f6', name: 'Geçmiş zaman hali (past simple)', uses: [
+  { form: 'V2', color: '#2563eb', name: 'Geçmiş zaman hali (past simple)', uses: [
     ['Sadece Past Simple olumlu cümlede', 'I went to London last year.'],
     ['Second conditional (hayali durum)', 'If I had money, I would travel.'],
     ['wish / it’s time / would rather + geçmiş', 'I wish I knew the answer.'],
   ] },
-  { form: 'V3', color: '#a855f7', name: 'Geçmiş ortaç (past participle)', uses: [
+  { form: 'V3', color: '#9333ea', name: 'Geçmiş ortaç (past participle)', uses: [
     ['Present Perfect: have / has + V3', 'I have seen this film.'],
     ['Past Perfect: had + V3', 'She had left when I arrived.'],
     ['Edilgen yapı (Passive): be + V3', 'The bridge was built in 1990.'],
@@ -30,7 +30,7 @@ const USAGE = [
     ['Third conditional / modal + have + V3', 'You should have told me.'],
     ['Sıfat olarak', 'a broken window, a written test'],
   ] },
-  { form: 'V-ing', color: '#f59e0b', name: '-ing hali', uses: [
+  { form: 'V-ing', color: '#b45309', name: '-ing hali', uses: [
     ['Sürekli zamanlar: be + V-ing', 'I am reading. / They were sleeping.'],
     ['Bazı fiillerden sonra (enjoy, finish, avoid…)', 'I enjoy swimming.'],
     ['Edattan sonra', 'Thanks for helping me.'],

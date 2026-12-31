@@ -4,7 +4,8 @@ import { escapeRe, sample, shuffle } from './utils'
 
 const blankWord = (w: Word) => {
   const m = w.example.match(new RegExp(`\\b${escapeRe(w.en)}\\b`, 'i')) ?? w.example.match(new RegExp(escapeRe(w.en), 'i'))
-  return m ? { prompt: w.example.replace(m[0], '___'), answer: m[0] } : null
+  // Eşleşmenin kendi yeri kullanılır: "I have a dog" cümlesinde ilk "a" harfi "have" içindedir.
+  return m ? { prompt: w.example.slice(0, m.index) + '___' + w.example.slice(m.index! + m[0].length), answer: m[0] } : null
 }
 
 export type VocabMode = 'mixed' | 'en-tr' | 'tr-en' | 'spell' | 'context'

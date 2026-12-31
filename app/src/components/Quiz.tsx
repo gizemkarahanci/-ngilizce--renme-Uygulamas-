@@ -87,6 +87,7 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
+        if ((e.target as Element).closest?.('.quiz-top button')) return // ✕ seçiliyken Enter testten çıkarır
         e.preventDefault()
         if (result === null) check()
         else next()

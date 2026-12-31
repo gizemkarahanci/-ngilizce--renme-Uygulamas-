@@ -15,12 +15,13 @@ interface ProgressState {
   days: Record<string, DayStats> // 'YYYY-MM-DD'
   grammar: Record<string, { best: number; done: boolean }>
   known: string[] // `${level}:${en}`
+  rewarded: string[] // işareti kaldırılmış ama XP'si verilmiş kelimeler; yeniden işaretlemek XP kazandırmaz
   activities: Record<string, number> // `${kind}:${level}` -> best %
   travel: Record<string, number> // scenario id -> best %
   verbs: Record<string, number> // `${mode}:${level}` -> best %
 }
 
-const empty: ProgressState = { days: {}, grammar: {}, known: [], activities: {}, travel: {}, verbs: {} }
+const empty: ProgressState = { days: {}, grammar: {}, known: [], rewarded: [], activities: {}, travel: {}, verbs: {} }
 const emptyDay: DayStats = { xp: 0, lessons: 0, words: 0, activities: 0 }
 
 export const dayKey = (d = new Date()) =>
@@ -94,6 +95,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     }
   }, [state, userId])
 
+  // Uygulama başka bir sekmede de açıksa onun kaydettiği ilerleme buraya alınır, yoksa sekmeler birbirini ezer.
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === keyFor(userId) && e.newValue) setState(load(userId))
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [userId])
+
   const addXp = useCallback((n: number) => setState((s) => bumpDay(s, { xp: n })), [])
 
   const saveGrammar = useCallback((id: string, score: number) => {
@@ -116,8 +126,9 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setState((s) => {
       const has = s.known.includes(key)
       if (known === has) return s
-      const next = { ...s, known: known ? [...s.known, key] : s.known.filter((k) => k !== key) }
-      return known ? bumpDay(next, { words: 1, xp: 2 }) : next
+      if (!known) return { ...s, known: s.known.filter((k) => k !== key), rewarded: s.rewarded.includes(key) ? s.rewarded : [...s.rewarded, key] }
+      const next = { ...s, known: [...s.known, key] }
+      return s.rewarded.includes(key) ? next : bumpDay(next, { words: 1, xp: 2 })
     })
   }, [])
 

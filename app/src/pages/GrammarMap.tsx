@@ -4,7 +4,6 @@ import { GRAMMAR_BY_LEVEL, LEVELS, isReady } from '../data/grammar'
 import { useProgress } from '../progress'
 import { useAuth } from '../auth'
 import { LevelTabs, Ring, Stars } from '../components/ui'
-import { LEVEL_COLORS } from '../data/words'
 import type { Level } from '../types'
 
 export default function GrammarMap() {
@@ -56,7 +55,7 @@ export default function GrammarMap() {
           const inner = (
             <>
               <div className="tc-top">
-                <span className="tc-num" style={{ background: status === 'done' ? undefined : LEVEL_COLORS[level] }}>
+                <span className={`tc-num lv-${level}`}>
                   {prog?.done ? '✓' : i + 1}
                 </span>
                 {prog ? <Stars pct={prog.best} /> : status === 'next' ? <span className="tc-next">Sıradaki</span> : null}
