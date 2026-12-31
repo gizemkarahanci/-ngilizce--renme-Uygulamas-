@@ -133,6 +133,7 @@ kbd { font-family: var(--font); font-size: .72rem; min-width: 24px; height: 24px
   display: flex; flex-direction: column; gap: 24px; z-index: 20; overflow-y: auto;
 }
 .brand { display: flex; align-items: center; gap: 11px; font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; }
+.brand-ad { display: grid; line-height: 1.1; } .brand-ad small { font-size: .62em; font-weight: 700; letter-spacing: 0; color: inherit; }
 .brand b { background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .logo-svg { flex: none; filter: drop-shadow(0 6px 14px rgba(124, 58, 237, .4)); }
 .sidebar nav { display: flex; flex-direction: column; gap: 4px; }

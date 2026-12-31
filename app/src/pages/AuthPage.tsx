@@ -62,7 +62,7 @@ export default function AuthPage({ theme, toggleTheme }: { theme: string; toggle
       <section className="auth-art">
         <div className="auth-brand">
           <Logo size={52} />
-          <span lang="en">Mystery<b>K</b></span>
+          <span className="brand-ad"><span lang="en">Mystery<b>K</b></span> <small>İngilizce</small></span>
         </div>
         <div className="auth-copy">
           <h1>İngilizcenin<br />sırlarını <em>keşfet.</em></h1>

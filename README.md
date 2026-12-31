@@ -1,10 +1,10 @@
-# MysteryK
+# MysteryK İngilizce
 
 İngilizceyi başlangıçtan ileri seviyeye (A1-C1) kadar adım adım öğrenebileceğin bir uygulama. Gramer, kelime, oyunlar, seyahat diyalogları ve yapay zekâ ile sohbet bir arada. Tarayıcında çalışır, hesap açman gerekmez.
 
 **▶️ [Uygulamayı tarayıcıda aç](https://gizemkarahanci.github.io/MysteryK-Ingilizce-Ogrenme/)** (kurulum gerekmez, telefonda da çalışır)
 
-![MysteryK ana sayfası](docs/ekranlar/ana-sayfa.png)
+![MysteryK İngilizce ana sayfası](docs/ekranlar/ana-sayfa.png)
 
 | Gramer | Etkinlikler | Yurt Dışında |
 |---|---|---|

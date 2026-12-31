@@ -75,7 +75,7 @@ function Shell() {
       <aside id="sol-menu" className={`sidebar ${drawer ? 'open' : ''}`} onClick={(e) => { if ((e.target as Element).closest('a')) setDrawer(false) }}>
         <NavLink to="/" className="brand">
           <Logo />
-          <span lang="en">Mystery<b>K</b></span>
+          <span className="brand-ad"><span lang="en">Mystery<b>K</b></span> <small>İngilizce</small></span>
         </NavLink>
         <nav>
           {NAV.map((n) => (
@@ -103,7 +103,7 @@ function Shell() {
 
       <header className="mobile-top">
         <button className="icon-btn" onClick={() => { setMenu(false); setDrawer(true) }} aria-label="Menüyü aç" aria-expanded={drawer} aria-controls="sol-menu">☰</button>
-        <NavLink to="/" className="brand"><Logo size={34} /><span lang="en">Mystery<b>K</b></span></NavLink>
+        <NavLink to="/" className="brand"><Logo size={34} /><span className="brand-ad"><span lang="en">Mystery<b>K</b></span> <small>İngilizce</small></span></NavLink>
         <div className="row">
           <span className="stat-pill">🔥 {streak}</span>
           <span className="stat-pill">⚡ {totalXp}</span>
