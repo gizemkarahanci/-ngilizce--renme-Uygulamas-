@@ -57,14 +57,22 @@ function Shell() {
   const { user } = useAuth()
   const { streak, totalXp } = useProgress()
   const [menu, setMenu] = useState(false)
+  const [drawer, setDrawer] = useState(false) // telefonda soldan açılan menü
   const { pathname } = useLocation()
-  useEffect(() => { setMenu(false) }, [pathname])
+  useEffect(() => { setMenu(false); setDrawer(false) }, [pathname])
+  useEffect(() => {
+    if (!drawer) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [drawer])
 
   if (!user) return <AuthPage theme={theme} toggleTheme={toggleTheme} />
 
   return (
     <div className="shell">
-      <aside className="sidebar">
+      {drawer && <div className="drawer-backdrop" onClick={() => setDrawer(false)} />}
+      <aside id="sol-menu" className={`sidebar ${drawer ? 'open' : ''}`} onClick={(e) => { if ((e.target as Element).closest('a')) setDrawer(false) }}>
         <NavLink to="/" className="brand">
           <Logo />
           <span lang="en">Mystery<b>K</b></span>
@@ -94,6 +102,7 @@ function Shell() {
       </aside>
 
       <header className="mobile-top">
+        <button className="icon-btn" onClick={() => { setMenu(false); setDrawer(true) }} aria-label="Menüyü aç" aria-expanded={drawer} aria-controls="sol-menu">☰</button>
         <NavLink to="/" className="brand"><Logo size={34} /><span lang="en">Mystery<b>K</b></span></NavLink>
         <div className="row">
           <span className="stat-pill">🔥 {streak}</span>

@@ -155,7 +155,7 @@ kbd { font-family: var(--font); font-size: .72rem; min-width: 24px; height: 24px
 .spinner { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--surface-3); border-top-color: var(--primary); animation: spin .8s linear infinite; }
 
 .mobile-top, .bottom-nav { display: none; }
-.sheet-backdrop { display: none; }
+.sheet-backdrop, .drawer-backdrop { display: none; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
@@ -735,10 +735,12 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 4%, transparen
 }
 
 @media (max-width: 860px) {
-  .sidebar { display: none; }
+  .sidebar { z-index: 50; width: min(280px, 84vw); background: var(--surface); visibility: hidden; transform: translateX(-100%); transition: transform .22s ease, visibility .22s; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  .sidebar.open { visibility: visible; transform: none; box-shadow: var(--shadow-lg); }
+  .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 45; background: rgba(10, 6, 30, .45); }
   .main { margin-left: 0; padding: 18px 16px 110px; }
   .mobile-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
-  .mobile-top .brand { font-size: 1.2rem; }
+  .mobile-top .brand { font-size: 1.2rem; margin-right: auto; }
   .mobile-top .row { flex-wrap: nowrap; gap: 6px; }
   .mobile-top .stat-pill { padding: 6px 9px; font-size: .8rem; }
   .bottom-nav { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
@@ -787,6 +789,14 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 4%, transparen
   .level-banner { padding: 18px; gap: 12px; }
   .level-banner .ring { display: none; }
   .verb-demo .vd { font-size: 1.2rem; padding: 10px 14px; }
+}
+
+@media (max-width: 380px) {
+  .mobile-top { padding: 10px 12px; gap: 8px; }
+  .mobile-top .logo-svg { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .stat-card { padding: 12px; gap: 10px; }
+  .stat-card > * { min-width: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
