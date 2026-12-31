@@ -2,7 +2,7 @@
 
 İngilizceyi başlangıçtan ileri seviyeye (A1-C1) kadar adım adım öğrenebileceğin bir uygulama. Gramer, kelime, oyunlar, seyahat diyalogları ve yapay zekâ ile sohbet bir arada. Tarayıcında çalışır, hesap açman gerekmez.
 
-**▶️ [Uygulamayı tarayıcıda aç](https://gizemkarahanci.github.io/MysteryK-Ingilizce-Ogrenme/)** (kurulum gerekmez, telefonda da çalışır)
+**▶️ [Uygulamayı tarayıcıda aç](https://gizemkarahanci.github.io/MysteryK-Ingilizce/)** (kurulum gerekmez, telefonda da çalışır)
 
 ![MysteryK İngilizce ana sayfası](docs/ekranlar/ana-sayfa.png)
 
@@ -30,7 +30,7 @@
 **Komut satırı:**
 
 ```bash
-git clone https://github.com/gizemkarahanci/MysteryK-Ingilizce-Ogrenme.git mysteryk
+git clone https://github.com/gizemkarahanci/MysteryK-Ingilizce.git mysteryk
 cd mysteryk/app
 npm install
 npm run dev
