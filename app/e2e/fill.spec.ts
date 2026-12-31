@@ -30,13 +30,16 @@ test('fiil sorusu hangi halin istendiğini söyler', () => {
   }
 })
 
-test('boşluk sorusunda Türkçe anlam ve ilk harf ipucu görünür @mobil', async ({ page }) => {
+test('boşluk sorusunda Türkçe anlam ve ilk harf istenince açılır @mobil', async ({ page }) => {
   await open(page)
   await page.goto(`/#/gramer/${topic.id}`)
   await page.getByRole('button', { name: /test/i }).first().click()
   for (const q of topic.questions!) {
     if (q.type === 'fill') {
+      await expect(page.locator('.fill-tr')).toHaveCount(0) // istenmeden açılmaz
+      await page.getByRole('button', { name: 'Türkçesini göster' }).click()
       await expect(page.locator('.fill-tr')).toContainText(q.tr!)
+      await expect(page.locator('.fill-input')).toBeFocused()
       await expect(page.locator('.letter-hint')).toHaveCount(0)
       await page.getByRole('button', { name: 'İlk harfi göster' }).focus()
       await page.keyboard.press('Enter')

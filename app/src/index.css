@@ -432,7 +432,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 4%, transparen
 .quiz-prompt { font-size: clamp(1.35rem, 3vw, 1.85rem); margin: 14px 0 24px; line-height: 1.35; }
 .hint { font-weight: 600; color: var(--muted); margin: -12px 0 14px; }
 .fill-tr { margin: -10px 0 18px; font-size: 1.05rem; font-weight: 600; color: var(--muted); } .fill-tr b { color: var(--text); }
-.letter-btn { margin-top: 14px; } .letter-hint { margin: 16px 0 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .04em; color: var(--text); }
+.help-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; } .letter-hint { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: .04em; color: var(--text); }
 .blank { display: inline-block; min-width: 90px; margin: 0 4px; padding: 0 8px; border-bottom: 3px solid var(--primary); color: var(--primary); text-align: center; }
 .options { display: grid; gap: 12px; }
 .options.grid2 { grid-template-columns: 1fr 1fr; }

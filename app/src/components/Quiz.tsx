@@ -30,7 +30,7 @@ export function fillTask(q: Fill) {
   if (q.ask) return q.ask
   const many = q.answers.every((a) => a.includes(' ')) ? ' (birden fazla kelime)' : ''
   if (q.form) return `Parantezdeki kelimeyi cümleye uygun hale getirip yaz${many}`
-  return `${q.tr ? 'Türkçesine' : 'İpucuna'} bak, eksik kelimeyi yaz${many}`
+  return `Eksik kelimeyi yaz${many}`
 }
 
 /** "enough" → "e _ _ _ _ _": ilk harf açık, kalan harfler çizgi. */
@@ -57,10 +57,14 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
   const [typed, setTyped] = useState('')
   const [picked, setPicked] = useState<number[]>([])
   const [showLetter, setShowLetter] = useState(false)
+  const [showMeaning, setShowMeaning] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const q = questions[index]
   const bank = useMemo(() => (q.type === 'order' ? shuffle(q.words) : []), [q])
+
+  // Yazım sorusunun ipucu zaten ilk harftir; parantezde yazan kelime de ikinci kez gösterilmez.
+  const wordHint = q.type === 'fill' && q.hint && !q.hint.includes('·') && !q.prompt.includes(`(${q.hint})`) ? q.hint : null
 
   const canCheck =
     result === null &&
@@ -100,13 +104,14 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
     setTyped('')
     setPicked([])
     setShowLetter(false)
+    setShowMeaning(false)
   }
 
   // Keyboard: Enter = check / continue, 1-4 = pick option
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Enter') {
-        if ((e.target as Element).closest?.('.quiz-top button, .letter-btn')) return // ✕ veya ipucu düğmesi seçiliyken Enter o düğmeye basar
+        if ((e.target as Element).closest?.('.quiz-top button, .help-btn')) return // ✕ veya ipucu düğmesi seçiliyken Enter o düğmeye basar
         e.preventDefault()
         if (result === null) check()
         else next()
@@ -153,8 +158,12 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
             ))}
           </h2>
         )}
-        {q.type === 'fill' && q.tr && <p className="fill-tr"><b>Türkçesi:</b> {q.tr}</p>}
-        {q.type === 'fill' && q.hint && !q.prompt.includes(`(${q.hint})`) && <p className="hint">💡 {q.hint}</p>}
+        {q.type === 'fill' && (showMeaning || (result !== null && !q.explanation?.includes(q.tr ?? ''))) && (
+          <>
+            {q.tr && <p className="fill-tr"><b>Türkçesi:</b> {q.tr}</p>}
+            {wordHint && <p className="hint">💡 {wordHint}</p>}
+          </>
+        )}
 
         {q.type === 'choice' && (
           <div className={`options ${q.options.every((o) => o.length < 18) ? 'grid2' : ''}`}>
@@ -187,10 +196,13 @@ export default function Quiz({ questions, onFinish, onExit, title }: Props) {
             autoCapitalize="off"
           />
         )}
-        {q.type === 'fill' && result === null && !q.hint?.includes('·') && (
-          showLetter
-            ? <p className="letter-hint" role="status">{letterHint(q.answers[0])}</p>
-            : <button className="btn ghost letter-btn" onClick={() => { setShowLetter(true); inputRef.current?.focus() }}>💡 İlk harfi göster</button>
+        {q.type === 'fill' && result === null && (
+          <div className="help-row">
+            {(q.tr || wordHint) && !showMeaning && <button className="btn ghost help-btn" onClick={() => { setShowMeaning(true); inputRef.current?.focus() }}>💡 {q.tr ? 'Türkçesini göster' : 'İpucu göster'}</button>}
+            {showLetter
+              ? <p className="letter-hint" role="status">{letterHint(q.answers[0])}</p>
+              : <button className="btn ghost help-btn" onClick={() => { setShowLetter(true); inputRef.current?.focus() }}>🔤 İlk harfi göster</button>}
+          </div>
         )}
 
         {q.type === 'order' && (
