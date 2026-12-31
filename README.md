@@ -2,6 +2,12 @@
 
 İngilizceyi başlangıçtan ileri seviyeye (A1-C1) kadar adım adım öğrenebileceğin bir uygulama. Gramer, kelime, oyunlar, seyahat diyalogları ve yapay zekâ ile sohbet bir arada. Tarayıcında çalışır, hesap açman gerekmez.
 
+![MysteryK ana sayfası](docs/ekranlar/ana-sayfa.png)
+
+| Gramer | Etkinlikler | Yurt Dışında |
+|---|---|---|
+| ![Gramer konuları](docs/ekranlar/gramer.png) | ![Oyunlar ve testler](docs/ekranlar/etkinlikler.png) | ![Seyahat senaryoları](docs/ekranlar/seyahat.png) |
+
 ## Neler var?
 
 - **Gramer:** 89 konu, 1.000'den fazla soru, Türkçe anlatım ve sık yapılan hatalar
